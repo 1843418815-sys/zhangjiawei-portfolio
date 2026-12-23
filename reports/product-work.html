@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>精臣云打印 APP｜AI 随拍随打 功能优化 PRD 与原型</title>
+<style>
+  :root{--ink:#1a1a1a;--sub:#5a5a5a;--line:#e5e5e5;--accent:#ff6b35;--soft:#fff7f2;--bg:#fff}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.75;font-size:15px}
+  .wrap{max-width:1160px;margin:0 auto;padding:56px 40px 80px}
+  .back{display:inline-block;font-size:13px;color:var(--sub);text-decoration:none;margin-bottom:24px;border-bottom:1px solid var(--line);padding-bottom:3px}
+  .back:hover{color:var(--accent)}
+  .tag{display:inline-block;font-size:12px;letter-spacing:2px;color:var(--accent);border:1px solid var(--accent);border-radius:20px;padding:3px 14px;margin-bottom:20px}
+  h1{font-size:30px;line-height:1.3;margin:0 0 8px;font-weight:700}
+  .sub{font-size:16px;color:var(--sub);margin:0 0 28px}
+  .meta{font-size:13px;color:var(--sub);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:12px 0;margin-bottom:24px}
+  h2{font-size:19px;margin:44px 0 14px;padding-left:12px;border-left:3px solid var(--accent);font-weight:700}
+  h3{font-size:15px;margin:26px 0 10px;font-weight:700}
+  p{margin:10px 0}
+  .lead{background:var(--soft);border-radius:10px;padding:16px 20px;margin:18px 0;font-size:15px}
+  .disclaimer{background:#fff8e6;border:1px solid #ffe0a3;border-radius:10px;padding:14px 18px;margin:18px 0 30px;font-size:13px;color:#7a5a1a;line-height:1.7}
+  ul{margin:10px 0;padding-left:22px}li{margin:7px 0}
+  table{width:100%;border-collapse:collapse;margin:18px 0;font-size:13px}
+  th,td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}
+  th{background:var(--soft);font-weight:700}
+  .flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:18px 0}
+  .flow span{background:var(--soft);border:1px solid var(--accent);color:var(--ink);border-radius:8px;padding:7px 11px;font-size:12px}
+  .flow i{color:var(--accent);font-style:normal;font-weight:700}
+  .flow.err span{background:#f5f5f5;border-color:#ccc}
+  .method{border:1px solid var(--line);border-radius:10px;padding:13px 17px;margin:11px 0}
+  .method b{color:var(--accent)}
+  .note{font-size:13px;color:var(--sub);background:#fafafa;border-radius:8px;padding:14px 18px;margin-top:16px}
+
+  .protos{display:flex;flex-wrap:wrap;gap:18px;justify-content:center;margin:26px 0 10px}
+  .proto{width:205px}
+  .phone{width:205px;background:#fff;border:2px solid var(--ink);border-radius:26px;padding:7px;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+  .screen{border:1px solid var(--line);border-radius:18px;min-height:430px;padding:9px 9px 12px;background:#fff;display:flex;flex-direction:column;overflow:hidden}
+  .status{display:flex;justify-content:space-between;font-size:9px;color:#aaa;padding:1px 3px 6px}
+  .sbar{text-align:center;font-size:11px;font-weight:700;margin:2px 0 9px}
+  .pbox{border:1px solid #ddd;border-radius:8px;padding:7px 9px;font-size:10px;margin-bottom:7px;display:flex;justify-content:space-between;align-items:center}
+  .pbox .k{color:#888}
+  .pbox .v{color:var(--ink);font-weight:700}
+  .pbtn{background:var(--accent);color:#fff;border-radius:9px;text-align:center;padding:9px;font-size:11px;font-weight:700;margin-top:auto}
+  .pbtn.ghost{background:#f2f2f2;color:#666;margin-top:7px}
+  .pbtn.blue{background:#eaf3ff;color:#2f6fb0}
+  .hint{font-size:9px;color:#aaa;text-align:center;margin-top:5px}
+  .capture{border:1.5px dashed #bbb;border-radius:10px;height:180px;display:flex;align-items:center;justify-content:center;color:#bbb;font-size:10px;text-align:center;margin:6px 0}
+  .shutter{width:42px;height:42px;border-radius:50%;border:3px solid var(--accent);margin:12px auto 4px;display:flex;align-items:center;justify-content:center}
+  .shutter i{width:30px;height:30px;border-radius:50%;background:var(--accent);display:block}
+  .tabs{display:flex;justify-content:space-around;font-size:9px;color:#aaa;border-top:1px solid #eee;padding-top:7px;margin-top:9px}
+  .tabs b{color:var(--accent)}
+  .labelprev{border:1px solid #ddd;border-radius:6px;padding:10px;text-align:center;font-size:11px;background:#fffdf9;margin:4px 0 10px;min-height:52px}
+  .row{display:flex;align-items:center;justify-content:space-between;font-size:10px;margin:5px 0;color:#666}
+  .slider{height:4px;background:#eee;border-radius:3px;flex:1;margin:0 8px;position:relative}
+  .slider i{position:absolute;left:55%;top:-4px;width:12px;height:12px;border-radius:50%;background:var(--accent)}
+  .dots{display:flex;gap:8px}
+  .dots i{width:16px;height:16px;border-radius:50%;display:block;border:1px solid #ddd}
+  .sizes{display:flex;gap:6px}
+  .sizes span{border:1px solid #ddd;border-radius:6px;padding:3px 8px;font-size:9px}
+  .sizes span.on{border-color:var(--accent);color:var(--accent);background:var(--soft)}
+  .edit{font-size:9px;color:var(--accent)}
+  .warnbox{border:1px solid #ffe0a3;background:#fff8e6;border-radius:7px;padding:6px 9px;font-size:10px;color:#7a5a1a;margin-bottom:7px}
+  .pcap{font-size:12px;color:var(--sub);text-align:center;margin-top:9px;line-height:1.5}
+  .pcap b{color:var(--ink)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="../index.html">← 返回作品集</a>
+  <div class="tag">PRODUCT WORK · 产品作品</div>
+  <h1>精臣云打印 APP｜“AI 随拍随打”功能优化</h1>
+  <p class="sub">从识别效率到确认效率：一份产品需求文档与五个关键界面</p>
+  <div class="meta">项目类型：C 端工具 APP 功能优化　·　分析视角：产品经理　·　作者：张家玮　·　日期：2026.12</div>
+
+  <div class="disclaimer"><strong>说明：</strong>本作品为基于公开信息的分析推演，用于展示产品工作能力，非精臣内部资料，不代表其真实产品规划。文中功能现状来自官网公开介绍，需求与原型为本人基于用户视角的独立设计。</div>
+
+  <h2>一、背景与问题</h2>
+  <p>精臣云打印 APP 内置“AI 随拍随打”功能：商户拍摄旧标签或商品信息，系统自动识别并一键生成可打印模板，把原本 5–10 分钟的标签编辑压缩到 10 秒内。<strong>这是公开报道中该能力的核心价值。</strong></p>
+  <p>但“识别快”不等于“完成快”。识别只是把信息搬进编辑器，用户仍要面对三个现实问题：</p>
+  <ul>
+    <li><strong>识别结果要核对。</strong>商品名、规格、价格一旦识别错，直接打印就是废标，用户必须逐字段检查。</li>
+    <li><strong>低置信度没有提示。</strong>图片模糊、标签磨损时，系统照样给结果，用户不知道哪些字段不可信。</li>
+    <li><strong>同类商品反复编辑。</strong>零售店主给一批商品打价签，规格结构相似，却每次都从头调字号和尺寸。</li>
+  </ul>
+  <div class="lead"><strong>问题定义：</strong>当前流程优化了“输入”，却没优化“确认”。真正的瓶颈从“怎么把信息打进去”转移到“怎么又快又准地确认并打印出来”。本次优化聚焦<strong>识别结果确认效率</strong>与<strong>模板复用</strong>。</div>
+
+  <h2>二、目标与非目标</h2>
+  <div class="method"><b>目标 1｜</b>降低识别后的人工修改率，让“拍照→打印”一步到位，减少逐字段复查。</div>
+  <div class="method"><b>目标 2｜</b>把同类商品的重复编辑沉淀为可复用模板，降低批量打印的操作成本。</div>
+  <div class="method"><b>非目标｜</b>不重做整个标签编辑器，不改动打印硬件与耗材逻辑，不新增账号体系。本次只动“识别后到打印前”这一段。</div>
+
+  <h2>三、目标用户与场景</h2>
+  <table>
+    <tr><th>用户</th><th>典型场景</th><th>核心诉求</th></tr>
+    <tr><td>零售店主（主用户）</td><td>给一批上架商品打价签，商品名、规格、价格各不相同</td><td>拍一次就能确认，同类商品能套用上次模板</td></tr>
+    <tr><td>仓库 / 行政人员</td><td>给设备、货架贴资产标识，标签格式固定</td><td>格式别每次重调，批量打印要稳</td></tr>
+    <tr><td>新用户</td><td>第一次用，担心识别错、打错浪费耗材</td><td>明确知道哪些字段要核对，打印前有确认</td></tr>
+  </table>
+
+  <h2>四、用户故事</h2>
+  <div class="method"><b>US-01｜</b>作为零售店主，我想拍照后直接看到可编辑的识别字段，以便不用手动输入商品信息。</div>
+  <div class="method"><b>US-02｜</b>作为仓库管理员，我想把确认好的样式保存为模板并复用到同类商品，以便批量打印时不用重复调整。</div>
+  <div class="method"><b>US-03｜</b>作为新用户，我想在识别结果页看到低置信度字段的提示，以便快速定位需要核对的内容，避免打错。</div>
+
+  <h2>五、功能需求</h2>
+  <table>
+    <tr><th>模块</th><th>功能点</th><th>需求描述</th><th>优先级</th><th>验收标准</th></tr>
+    <tr><td>识别结果页</td><td>字段展示与编辑</td><td>识别后展示商品名 / 规格 / 价格，每个字段可直接点击修改</td><td>P0</td><td>识别完成后 1 秒内展示，字段均可编辑</td></tr>
+    <tr><td>识别结果页</td><td>重新拍照</td><td>顶部提供“重新拍照”入口，返回取景页</td><td>P0</td><td>点击后返回取景，已保存模板不丢失</td></tr>
+    <tr><td>识别结果页</td><td>置信度提示</td><td>置信度低于阈值的字段标黄并提示“请核对”</td><td>P1</td><td>低置信字段有明确视觉提示</td></tr>
+    <tr><td>模板微调</td><td>样式调整</td><td>字号、颜色、尺寸可调，标签实时预览</td><td>P1</td><td>每次调整后预览同步更新</td></tr>
+    <tr><td>模板复用</td><td>保存与调用</td><td>确认后的样式可保存为模板，首页“最近模板”可一键调用</td><td>P1</td><td>保存后出现在首页，点击可载入全部字段</td></tr>
+    <tr><td>打印</td><td>连接状态</td><td>打印前显示打印机连接状态与纸张规格</td><td>P0</td><td>未连接时引导连接，不直接失败</td></tr>
+  </table>
+
+  <h2>六、关键流程</h2>
+  <h3>主流程</h3>
+  <div class="flow">
+    <span>首页点“拍照识别”</span><i>→</i><span>取景 / 上传</span><i>→</i><span>AI 识别</span><i>→</i><span>结果确认（改字段）</span><i>→</i><span>模板微调</span><i>→</i><span>预览</span><i>→</i><span>打印</span>
+  </div>
+  <h3>异常流程</h3>
+  <div class="flow err">
+    <span>识别失败</span><i>→</i><span>提示“未识别到清晰标签”</span><i>→</i><span>重拍 / 手动输入</span>
+  </div>
+  <div class="flow err">
+    <span>打印机未连接</span><i>→</i><span>引导连接</span><i>→</i><span>返回打印</span>
+  </div>
+
+  <h2>七、原型图（五个关键界面）</h2>
+  <p>低保真线框图，重点表达信息层级与操作路径，不追求视觉还原。</p>
+  <div class="protos">
+
+    <div class="proto">
+      <div class="phone"><div class="screen">
+        <div class="status"><span>9:41</span><span>信号 · 电量</span></div>
+        <div class="sbar">云打印</div>
+        <div class="pbox"><span class="k">搜索标签模板</span></div>
+        <div style="font-size:10px;font-weight:700;margin:5px 0">最近模板</div>
+        <div class="pbox"><span>价签 · 39×90</span><span class="edit">调用</span></div>
+        <div class="pbox"><span>资产标签 · 50×30</span><span class="edit">调用</span></div>
+        <div class="pbox"><span>商品名 · 40×60</span><span class="edit">调用</span></div>
+        <div class="pbtn">拍照识别</div>
+        <div class="tabs"><span>首页</span><b>模板</b><span>我的</span></div>
+      </div></div>
+      <div class="pcap"><b>01 首页入口</b><br>把“拍照识别”做成唯一主按钮，最近模板前置，缩短复用路径。</div>
+    </div>
+
+    <div class="proto">
+      <div class="phone"><div class="screen">
+        <div class="status"><span>9:41</span><span>信号 · 电量</span></div>
+        <div class="sbar">拍照识别</div>
+        <div class="capture">对准旧标签<br>或商品信息</div>
+        <div class="hint">保持光线充足，标签尽量正面</div>
+        <div class="shutter"><i></i></div>
+        <div class="pbtn ghost">从相册选择</div>
+      </div></div>
+      <div class="pcap"><b>02 拍照 / 上传</b><br>取景框 + 一句拍摄引导，降低识别失败率；保留相册入口兜底。</div>
+    </div>
+
+    <div class="proto">
+      <div class="phone"><div class="screen">
+        <div class="status"><span>9:41</span><span>信号 · 电量</span></div>
+        <div class="sbar">识别结果</div>
+        <div class="pbtn blue">重新拍照</div>
+        <div class="pbox"><span class="k">商品名称</span><span class="v">香薰蜡烛 <span class="edit">改</span></span></div>
+        <div class="pbox"><span class="k">规格</span><span class="v">50ml <span class="edit">改</span></span></div>
+        <div class="warnbox">价格　¥39.00　·　识别置信度较低，请核对</div>
+        <div class="pbox"><span class="k">纸张</span><span class="v">40×60 mm</span></div>
+        <div class="pbtn">确认，去微调</div>
+      </div></div>
+      <div class="pcap"><b>03 结果确认（核心屏）</b><br>字段逐条可改；低置信字段标黄提示，把“核对”变成明确动作。</div>
+    </div>
+
+    <div class="proto">
+      <div class="phone"><div class="screen">
+        <div class="status"><span>9:41</span><span>信号 · 电量</span></div>
+        <div class="sbar">模板微调</div>
+        <div class="labelprev">香薰蜡烛<br><b>¥39.00</b></div>
+        <div class="row"><span>字号</span><div class="slider"><i></i></div></div>
+        <div class="row"><span>颜色</span><div class="dots"><i style="background:#1a1a1a"></i><i style="background:#ff6b35"></i><i style="background:#2f6fb0"></i></div></div>
+        <div class="row"><span>尺寸</span><div class="sizes"><span>小</span><span class="on">中</span><span>大</span></div></div>
+        <div class="pbtn ghost">保存为模板</div>
+        <div class="pbtn">下一步，预览</div>
+      </div></div>
+      <div class="pcap"><b>04 模板微调</b><br>调整即时预览；提供“保存为模板”，让本次设置成为下次的起点。</div>
+    </div>
+
+    <div class="proto">
+      <div class="phone"><div class="screen">
+        <div class="status"><span>9:41</span><span>信号 · 电量</span></div>
+        <div class="sbar">预览与打印</div>
+        <div class="labelprev" style="min-height:80px">香薰蜡烛　50ml<br><b style="font-size:14px">¥39.00</b></div>
+        <div class="pbox"><span class="k">打印机</span><span class="v">已连接 · B21</span></div>
+        <div class="pbox"><span class="k">纸张</span><span class="v">40×60 mm · 白</span></div>
+        <div class="pbox"><span class="k">数量</span><span class="v">1 张</span></div>
+        <div class="pbtn">确认打印</div>
+        <div class="hint">打印前请再次核对标签内容</div>
+      </div></div>
+      <div class="pcap"><b>05 预览与打印</b><br>打印前汇总关键信息做二次确认，避免识别错误变成废标。</div>
+    </div>
+
+  </div>
+
+  <h2>八、数据指标</h2>
+  <table>
+    <tr><th>指标类型</th><th>指标</th><th>说明</th></tr>
+    <tr><td>北极星指标</td><td>拍照到打印的成功完成率</td><td>衡量“识别→确认→打印”整条链路是否顺畅</td></tr>
+    <tr><td>过程指标</td><td>识别后字段修改率</td><td>验证目标 1：需要改的字段越少，确认越快</td></tr>
+    <tr><td>过程指标</td><td>平均完成时长（拍照→打印）</td><td>验证流程是否真的变快</td></tr>
+    <tr><td>过程指标</td><td>模板复用率</td><td>验证目标 2：批量用户是否用上模板</td></tr>
+    <tr><td>反向指标</td><td>重拍率 / 打印失败率</td><td>防止为了速度牺牲准确率</td></tr>
+  </table>
+
+  <h2>九、风险与开放问题</h2>
+  <div class="method"><b>风险 1｜识别准确率受图片质量影响。</b>对策：取景页加拍摄引导框，并保留“手动输入”兜底入口。</div>
+  <div class="method"><b>风险 2：字段误改导致打印错误。</b>对策：打印前强制二次预览，把结论性确认放在最后一步。</div>
+  <div class="method"><b>风险 3：老用户习惯原编辑器。</b>对策：模板复用为可选能力，不强制改变原有编辑路径。</div>
+  <div class="method"><b>开放问题｜</b>置信度阈值取多少？需要真实识别数据支撑；模板是否支持跨设备云同步？需确认账号体系范围。这两点在没有内部数据时不能拍板，故列为待验证。</div>
+
+  <div class="note">本作品为个人基于公开信息的分析推演，用于展示需求拆解、用户视角与原型表达能力，不代表精臣真实产品规划。数据来源为精臣官网及公开报道中的产品能力描述。</div>
+</div>
+</body>
+</html>
